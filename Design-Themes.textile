@@ -1,0 +1,15 @@
+h1. Contract Design Themes
+
+p. Here will be some pen-to-paper of what Contract will be.
+
+* Contract will be a compiled language, rather than interpreted. This means that:
+** symbols must be defined before they are referenced, the following code will not work:
+
+bc. function.
+function is nonary { 4 }.
+
+** There will be no run-time linking, so all @be@, @need@, and @export@ directives must be made at document level.
+** There will be no compile-time execution, so calling a function in a library is probably stupid. It will get executed at run-time, at the point in the binary where the library got linked in.
+* There are very few keywords in Contract. @if@ is something you might normally expect to be, but it is actually a function, albeit one defined in @kernel@ (which is @need@ed for you into your namespace), so don't go thinking you can define a variable called @if@! @+@ is a function too. :)
+* Functions are first-class. Duh.
+* Contract reads left to right, parses right to left, and consumes as little as possible.
