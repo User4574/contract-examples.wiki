@@ -1,2 +1,2 @@
-"Design Themes":https://github.com/User4574/contract-examples/wiki/Design-Themes
-"Grammar":https://github.com/User4574/contract-examples/wiki/Grammar
+"Design Themes":../Design-Themes
+"Grammar":../Grammar
