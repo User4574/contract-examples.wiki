@@ -1,2 +1,2 @@
-"Design Themes":../Design-Themes
-"Grammar":../Grammar
+"Design Themes":Design-Themes
+"Grammar":Grammar
