@@ -1,0 +1,86 @@
+bc.. start:
+    statementOrDirective
+  | start statementOrDirective
+  ;
+
+statementOrDirective:
+    statement tDot
+  | directive tDot
+  ;
+
+directive:
+    needDirective
+  | beDirective
+  | exportDirective
+  ;
+
+statement:
+    bindStatement
+  | functionDefinition
+  | string
+  | number
+  | list
+  ;
+
+needDirective:
+    tNeed string
+  ;
+
+beDirective:
+    tBe string
+  ;
+
+exportDirective:
+    tExport string
+  ;
+
+bindStatement:
+    string tIs statement
+  ;
+
+functionDefinition:
+    tNonary block
+  | tUnary block
+  | tBinary block
+  ;
+
+block:
+    tLeftBrace blockInner statement tRightBrace
+  ;
+
+blockInner:
+    statement tComma
+  | blockInner statement tComma
+  ;
+
+list:
+    tLeftParen listInner statement tRightParen
+  ;
+
+listInner:
+    statement tSemicolon
+  | listInner statement tSemicolon
+  ;
+
+string:
+    tDoubleQuote text tDoubleQuote
+  ;
+
+number:
+    tStartDigit digits
+  ;
+
+digits:
+    tDigit
+  | digits tDigit
+  ;
+
+comment:
+    tQuote text tNewline
+  | tQuote text tQuote
+  ;
+
+text:
+    tString
+  | text tString
+  ;
